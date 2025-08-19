@@ -1,0 +1,201 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .converter-page__title[data-v-04b06bb4] {
+        color: #e1791e;
+        font-weight: 900;
+        font-size: 3em;
+        line-height: 58px;
+        text-align: center;
+        margin-top: 50px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: auto;
+    }
+
+    .loader {
+        display: none; /* Hidden by default */
+        position: relative;
+        height: 32px;
+        width: 200px;
+        background: #fff;
+        border: 2px solid #fff;
+        color: red;
+        overflow: hidden;
+    }
+
+    .loader::before {
+        content: '';
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        animation: loading 10s linear infinite;
+    }
+
+    .loader::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        font-size: 24px;
+        line-height: 32px;
+        color: rgb(0, 255, 255);
+        mix-blend-mode: difference;
+        animation: percentage 10s linear infinite;
+    }
+
+    @keyframes loading {
+        0% { width: 0 }
+        100% { width: 100% }
+    }
+
+    @keyframes percentage {
+        0% { content: "0%" }
+        5% { content: "5%" }
+        10% { content: "10%" }
+        20% { content: "20%" }
+        30% { content: "30%" }
+        40% { content: "40%" }
+        50% { content: "50%" }
+        60% { content: "60%" }
+        70% { content: "70%" }
+        80% { content: "80%" }
+        90% { content: "90%" }
+        95% { content: "95%" }
+        96% { content: "96%" }
+        97% { content: "97%" }
+        98% { content: "98%" }
+        99% { content: "99%" }
+        100% { content: "100%" }
+    }
+
+    .converter-page__title[data-v-04b06bb401] {
+        color: blue;
+        font-weight: 900;
+        font-size: 3em;
+        line-height: 58px;
+        text-align: center;
+        margin-top: 50px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: auto;
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="">
+        <h1 data-v-04b06bb4="" class="h1 converter-page__title">
+            BMI Result
+        </h1>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+    {% endwith %}
+
+    <div class="container">
+
+        <div>
+            <img src="static/img/bmi.jpg" height="100%" width="100%">
+        </div>
+
+        <br>
+
+        <div>
+            <h4 data-v-04b06bb401="" class="h4 converter-page__title">
+                BMI Result : {{bmi}}
+
+            </h4>
+            <br>
+            <h4 data-v-04b06bb401="" class="h4 converter-page__title">
+
+                Prediction result : {{goal}}
+            </h4>
+            <br>
+            <center>
+            <label style="color: orange; font-size: 25px;">
+                Calories Needed : {{calories_needed}}  kcal/day
+            </label>
+                <br>
+            <label style="color: orange; font-size: 25px;">
+                Protein Needed : {{protein_needed}}  g/day
+            </label>
+            </center>
+        </div>
+
+<!--        <a href="weight_loss_diet" class="btn btn-info" >View Diet Plan </a>-->
+
+         <center>
+             {% if goal == 'Maintain Weight' %}
+                <a href="" class="btn btn-success">Yor Are Healthy.</a>
+             {% elif goal == 'Lose Weight' %}
+                <a href="{{ url_for('weight_loss_diet') }}" class="btn btn-warning">Weight Loss Plan</a>
+             {% elif goal == 'Gain Weight' %}
+                <a href="{{ url_for('weight_gain_diet') }}" class="btn btn-info">Weight Gain Plan</a>
+             {% endif %}
+         </center>
+
+        <br>
+        <h4 data-v-04b06bb401="" class="h4 converter-page__title">
+                Recommendation Diet Plan
+
+        </h4>
+
+        <div class="row">
+            <div class="col-md-12">
+                <table id="dataTable" class="table table-bordered" style="background-color:white;">
+                    <thead>
+                      <tr>
+                        <th>Index</th>
+                        <th>Category</th>
+                        <th>Item Name</th>
+                        <th>Food Type</th>
+                        <th>Meal Time</th>
+                        <th>Calories</th>
+                        <th>Protein</th>
+                          <th>notes</th>
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for data in all_data %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ data['category'] }}</td>
+                            <td>{{ data['item_name'] }}</td>
+                            <td>{{ data['food_type'] }}</td>
+                            <td>{{ data['meal_time'] }}</td>
+                            <td>{{ data['calories'] }}</td>
+                            <td>{{ data['protein'] }}</td>
+                            <td>{{ data['notes'] }}</td>
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+            </div>
+        </div><br/>
+
+
+
+    </div>
+
+
+
+
+
+{% endblock %}

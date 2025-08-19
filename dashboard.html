@@ -1,0 +1,234 @@
+{% extends "layout.html" %}
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .converter-page__title[data-v-04b06bb4] {
+        color: #e1791e;
+        font-weight: 900;
+        font-size: 3em;
+        line-height: 58px;
+        text-align: center;
+        margin-top: 50px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: auto;
+    }
+
+    .loader {
+        display: none; /* Hidden by default */
+        position: relative;
+        height: 32px;
+        width: 200px;
+        background: #fff;
+        border: 2px solid #fff;
+        color: red;
+        overflow: hidden;
+    }
+
+    .loader::before {
+        content: '';
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        animation: loading 10s linear infinite;
+    }
+
+    .loader::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        font-size: 24px;
+        line-height: 32px;
+        color: rgb(0, 255, 255);
+        mix-blend-mode: difference;
+        animation: percentage 10s linear infinite;
+    }
+
+    @keyframes loading {
+        0% { width: 0 }
+        100% { width: 100% }
+    }
+
+    @keyframes percentage {
+        0% { content: "0%" }
+        5% { content: "5%" }
+        10% { content: "10%" }
+        20% { content: "20%" }
+        30% { content: "30%" }
+        40% { content: "40%" }
+        50% { content: "50%" }
+        60% { content: "60%" }
+        70% { content: "70%" }
+        80% { content: "80%" }
+        90% { content: "90%" }
+        95% { content: "95%" }
+        96% { content: "96%" }
+        97% { content: "97%" }
+        98% { content: "98%" }
+        99% { content: "99%" }
+        100% { content: "100%" }
+    }
+</style>
+
+<div class="container-fluid">
+    <div class="">
+        <h1 data-v-04b06bb4="" class="h1 converter-page__title">
+            BMI
+        </h1>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for category, message in messages %}
+                                <div class="alert alert-{{ category }}">{{ message }}</div>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+    {% endwith %}
+
+    <div class="container">
+    <div class="main-body">
+
+
+
+          <div class="row gutters-sm">
+            <div class="col-md-5 mb-3">
+              <div class="card">
+                <div class="card-body">
+                  <div class="d-flex flex-column align-items-center text-center">
+                    <img src="static/img/gymboy1.png" alt="Admin" class="" width="300" height="400">
+
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-md-7">
+              <div class="card mb-3">
+                <form method="post">
+                  <div class="card-body">
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Age</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      <input type="number" name="age" class="form-control" maxlength="130" minlength="10" required>
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Gender</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      <label>
+                        <input type="radio" name="gender" value="1">
+                        Male
+                      </label>
+                      <label>
+                        <input type="radio" name="gender" value="0">
+                        Female
+                      </label><br>
+
+
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Weight</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      <input type="number" class="form-control" name="weight" placeholder="Enter weight in KG" maxlength="200" minlength="10" required>
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Height</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      <input type="text" class="form-control" name="height" placeholder="Enter height in Foot">
+                    </div>
+                  </div>
+                  <hr>
+                  <div class="row">
+                    <div class="col-sm-3">
+                      <h6 class="mb-0">Goal</h6>
+                    </div>
+                    <div class="col-sm-9 text-secondary">
+                      <select class="form-control" name="goal">
+                        <option value="0">Loss</option>
+                        <option value="1">Gain</option>
+                      </select>
+                    </div>
+                  </div>
+                    <hr>
+      <div class="row">
+        <div class="col-sm-3">
+          <h6 class="mb-0">Health Conditions</h6>
+        </div>
+        <div class="col-sm-9 text-secondary">
+          <label>
+            <input type="checkbox" name="conditions" value="bp">
+            BP
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="sugar">
+            Sugar
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="heart-disease">
+            Heart Disease
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="asthma">
+            Asthma
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="allergy">
+            Allergy
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="cholesterol">
+            Cholesterol
+          </label><br>
+          <label>
+            <input type="checkbox" name="conditions" value="thyroid">
+            Thyroid
+          </label>
+           <label>
+            <input type="checkbox" name="conditions" value="all">
+            All
+          </label>
+           <label>
+            <input type="checkbox" name="conditions" value="none">
+            None
+          </label>
+        </div>
+      </div>
+                  <hr>
+
+                  <div class="row">
+                    <div class="col-sm-12">
+                      <button class="btn btn-info" > Submit </button>
+                    </div>
+                  </div>
+                </div>
+                </form>
+              </div>
+            </div>
+
+          </div>
+
+{% endblock %}

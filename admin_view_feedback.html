@@ -1,0 +1,137 @@
+{% include 'admin_headerfile.html' %}
+
+{% include 'adm_navbar.html' %}
+{% block title %}{% endblock %}
+{% block content %}
+<!-- Begin Page Content -->
+
+<style>
+    .converter-page__title[data-v-04b06bb4] {
+  color: #e1791e;
+  font-weight: 900;
+  font-size: 3em;
+  line-height: 58px;
+  text-align: center;
+  margin-top: 50px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: auto;
+}
+
+
+    #customers {
+            font-family: Arial, Helvetica, sans-serif;
+            border-collapse: collapse;
+            width: 100%;
+        }
+
+        #customers td, #customers th {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        #customers tr:nth-child(even) {background-color: #f2f2f2;}
+
+        #customers tr:hover {background-color: #ddd;}
+
+        #customers th {
+            padding-top: 12px;
+            padding-bottom: 12px;
+            text-align: left;
+            background-color: #04AA6D;
+            color: white;
+
+    .loader {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: inline-block;
+        border-top: 4px solid #FFF;
+        border-right: 4px solid transparent;
+        box-sizing: border-box;
+        animation: rotation 1s linear infinite;
+        display: none; /* Hidden by default */
+    }
+    .loader::after {
+        content: '';
+        box-sizing: border-box;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border-left: 4px solid #FF3D00;
+        border-bottom: 4px solid transparent;
+        animation: rotation 0.5s linear infinite reverse;
+    }
+    @keyframes rotation {
+        0% {
+            transform: rotate(0deg);
+        }
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+    .converter-page__title {
+        color: #e1791e;
+        font-weight: 900;
+        font-size: 3em;
+        line-height: 58px;
+        text-align: center;
+        margin-top: 50px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        height: auto;
+    }
+
+
+</style>
+</style>
+
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div >
+            <h1 data-v-04b06bb4="" class="h1 converter-page__title">
+              User Feedback
+            </h1>
+        </div>
+    </div>
+    </style>
+
+<!--Feedback-->
+<div class="container mt-5">
+    <h1>User Feedback</h1>
+    <table id="customers">
+        <thead>
+            <tr>
+                <th>Index</th> <!-- Index header -->
+                <th>Username</th>
+                <th>Feedback</th>
+                <th>Date</th>
+
+
+            </tr>
+        </thead>
+        <tbody>
+            {% for feedback in feedback_list %}
+            <tr>
+                <td>{{ loop.index }}</td> <!-- Index column -->
+                <td>{{ feedback['username'] }}</td>
+                <td>{{ feedback['feedback'] }}</td>
+                <td>{{ feedback['date'] }}</td>
+
+            </tr>
+            {% endfor %}
+            {% if feedback_list|length == 0 %}
+            <tr>
+                <td colspan="2">No feedback available.</td>
+            </tr>
+            {% endif %}
+        </tbody>
+    </table>
+    <br>
+    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">Back to Feedback Page</a>
+</div>
+{% endblock %}

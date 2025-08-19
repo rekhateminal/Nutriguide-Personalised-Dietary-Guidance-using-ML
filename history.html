@@ -1,0 +1,98 @@
+{% extends "layout.html" %}
+{% block title %}History{% endblock %}
+{% block content %} 
+    <!-- Begin Page Content -->
+
+<style>
+    .converter-page__title[data-v-04b06bb4] {
+  color: #e1791e;
+  font-weight: 900;
+  font-size: 3em;
+  line-height: 58px;
+  text-align: center;
+  margin-top: 50px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: auto;
+}
+</style>
+
+    <div class="container-fluid">
+
+        <!-- Page Heading -->
+        <div >
+            <h1 data-v-04b06bb4="" class="h1 converter-page__title">
+              History
+            </h1>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                {% if msg|length %}
+                    <div class="alert alert-success alert-dismissible">
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        <strong>{{ msg }}</strong> 
+                    </div>
+                {% endif %}
+                <table class="table table-bordered" style="background-color:white;">
+                    <thead>
+                      <tr>
+                        <th>Index</th>
+                        <th>Height</th>
+                        <th>Weight</th>
+                        <th> Date </th>
+                        <th>BMI</th>
+                        <th>Predication</th>
+                        <th>Diet Plan</th>
+                        <th>Delete</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {% for data in all_data %}
+                        <tr>
+                            <td>{{loop.index}}</td>
+                            <td>{{data.height}} M</td>
+
+                            <td>
+                                {{data.weight}} KG
+                            </td>
+                            <td>{{data.date}}</td>
+
+                            <td>
+                                {{data.bmi}}
+                            </td>
+
+                            <td>
+                                {{data.predict}}
+                            </td>
+
+                            <td>
+                                {% if data.predict == 'Maintain Weight' %}
+                                    <a href="#" class="btn btn-success">You Are Fit</a>
+                                {% elif data.predict == 'Lose Weight' %}
+                                    <a href="{{ url_for('weight_loss_diet') }}" class="btn btn-warning">Weight Lose Plan</a>
+                                {% elif data.predict == 'Gain Weight' %}
+                                    <a href="{{ url_for('weight_gain_diet') }}" class="btn btn-info">Weight Gain Plan</a>
+                                {% endif %}
+                            </td>
+
+                            <td>
+                                <!-- Use a form to submit the POST request for deletion -->
+                                <form action="{{ url_for('delete_data', id=data.id) }}" method="post" style="display:inline;">
+                                    <button type="submit" class="btn btn-danger">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                            <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+                                        </svg>
+                                    </button>
+                                </form>
+                            </td>
+
+
+                        </tr>
+                      {% endfor %}
+                    </tbody>
+                  </table>
+            </div>
+        </div><br/>
+    </div>
+    <!-- /.container-fluid -->
+{% endblock %}
